@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aniversário 🎂</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-family:'Segoe UI', sans-serif;
+background:linear-gradient(180deg,#ffd1dc,#ffc2d1);
+overflow:hidden;
+}
+
+/* páginas */
+
+.pagina{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+}
+
+#pagina2{
+display:none;
+padding:20px;
+}
+
+/* título */
+
+h1{
+color:white;
+text-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* bolo */
+
+.bolo{
+position:relative;
+width:300px;
+height:260px;
+cursor:pointer;
+margin-top:20px;
+}
+
+/* andares */
+
+.andar{
+position:absolute;
+left:50%;
+transform:translateX(-50%) translateY(40px);
+border-radius:20px;
+opacity:0;
+animation:subir 0.8s forwards;
+}
+
+.a1{
+width:260px;
+height:90px;
+background:#ff9bb3;
+bottom:0;
+animation-delay:0.5s;
+}
+
+.a2{
+width:200px;
+height:80px;
+background:#ff7fa1;
+bottom:70px;
+animation-delay:1.5s;
+}
+
+.a3{
+width:140px;
+height:70px;
+background:#ff5c8a;
+bottom:130px;
+animation-delay:2.5s;
+}
+
+/* cobertura branca */
+
+.cobertura{
+position:absolute;
+left:50%;
+transform:translateX(-50%) translateY(40px);
+width:150px;
+height:45px;
+background:white;
+border-radius:20px;
+bottom:165px;
+opacity:0;
+animation:subir 0.8s forwards;
+animation-delay:3.5s;
+}
+
+/* gotas */
+
+.gota{
+position:absolute;
+background:white;
+border-radius:20px;
+opacity:0;
+animation:subir 0.8s forwards;
+animation-delay:3.7s;
+}
+
+.g1{width:20px;height:30px;left:95px;bottom:150px;}
+.g2{width:15px;height:25px;left:140px;bottom:145px;}
+.g3{width:18px;height:35px;left:175px;bottom:148px;}
+
+/* velas */
+
+.vela{
+position:absolute;
+width:10px;
+height:40px;
+background:white;
+border-radius:3px;
+bottom:210px;
+opacity:0;
+animation:subir 0.5s forwards;
+}
+
+.v1{left:120px; animation-delay:4.5s;}
+.v2{left:145px; animation-delay:5s;}
+.v3{left:170px; animation-delay:5.5s;}
+
+.chama{
+width:14px;
+height:18px;
+background:orange;
+border-radius:50%;
+position:absolute;
+top:-18px;
+left:-2px;
+opacity:0;
+box-shadow:0 0 15px gold;
+}
+
+.acender{
+opacity:1;
+animation:fogo 0.3s infinite alternate;
+}
+
+/* botão */
+
+button{
+margin-top:20px;
+padding:12px 20px;
+border:none;
+border-radius:20px;
+font-size:18px;
+cursor:pointer;
+background:white;
+}
+
+/* mensagem */
+
+.mensagem{
+font-size:22px;
+color:white;
+max-width:500px;
+line-height:1.6;
+text-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* corações */
+
+.coracao{
+position:absolute;
+font-size:22px;
+animation:flutuar linear forwards;
+}
+
+@keyframes flutuar{
+from{
+transform:translateY(100vh);
+opacity:1;
+}
+to{
+transform:translateY(-10vh);
+opacity:0;
+}
+}
+
+/* polaroid */
+
+.polaroid{
+margin-top:30px;
+background:white;
+padding:12px 12px 30px 12px;
+border-radius:6px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+opacity:0;
+transform:scale(0.8) rotate(-5deg);
+animation:aparecerFoto 2s forwards;
+animation-delay:1s;
+}
+
+.polaroid img{
+width:220px;
+border-radius:4px;
+}
+
+.polaroid p{
+color:#444;
+font-size:14px;
+margin-top:8px;
+}
+
+@keyframes aparecerFoto{
+to{
+opacity:1;
+transform:scale(1) rotate(-2deg);
+}
+}
+
+/* animações */
+
+@keyframes subir{
+to{
+opacity:1;
+transform:translateX(-50%) translateY(0);
+}
+}
+
+@keyframes fogo{
+from{transform:scale(1)}
+to{transform:scale(1.2)}
+}
+
+/* confete */
+
+.confete{
+position:absolute;
+font-size:22px;
+animation:cair 3s linear forwards;
+}
+
+@keyframes cair{
+to{
+transform:translateY(100vh) rotate(360deg);
+opacity:0;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- página 1 -->
+
+<div id="pagina1" class="pagina">
+
+<h1>🎂 Feliz aniversário 🎂</h1>
+
+<div class="bolo" onclick="ativarFesta()">
+
+<div class="andar a1"></div>
+<div class="andar a2"></div>
+<div class="andar a3"></div>
+
+<div class="cobertura"></div>
+
+<div class="gota g1"></div>
+<div class="gota g2"></div>
+<div class="gota g3"></div>
+
+<div class="vela v1"><div class="chama"></div></div>
+<div class="vela v2"><div class="chama"></div></div>
+<div class="vela v3"><div class="chama"></div></div>
+
+</div>
+
+<button onclick="proximaPagina()">Próximo ➡️</button>
+
+</div>
+
+
+<!-- página 2 -->
+
+<div id="pagina2" class="pagina">
+
+<h1>💌 Mensagem 💌</h1>
+
+<div class="mensagem">
+
+Jerusa obrigado por ser essa pessoa maravilhosa, sincera, amiga e mae,
+desejamos que seu dia seja maravilhoso repleto de coisas boas,
+
+dos seus alunos e amigos
+
+Vinicius, Dominique e Ismael 💖
+
+</div>
+
+</div>
+
+
+<audio id="musica" src="AUD-20251105-WA0019..mp3"></audio>
+
+
+<script>
+
+function ativarFesta(){
+
+document.querySelectorAll(".chama").forEach(c=>{
+c.classList.add("acender");
+});
+
+document.getElementById("musica").play();
+
+for(let i=0;i<60;i++){
+
+let conf=document.createElement("div");
+
+conf.innerHTML="🎊";
+
+conf.classList.add("confete");
+
+conf.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(conf);
+
+setTimeout(()=>{
+conf.remove();
+},3000);
+
+}
+
+}
+
+function proximaPagina(){
+
+document.getElementById("pagina1").style.display="none";
+document.getElementById("pagina2").style.display="flex";
+
+/* corações */
+
+for(let i=0;i<40;i++){
+
+let c=document.createElement("div");
+
+c.innerHTML="💖";
+
+c.classList.add("coracao");
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.animationDuration=(Math.random()*6+4)+"s";
+
+document.body.appendChild(c);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.12/lib/p5.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.12/lib/addons/p5.sound.min.js"></script>
+    
+    
+    
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <meta charset="utf-8" />
+
+  </head>
+  <body>
+    <main>
+    </main>
+    <script src="sketch.js"></script>
+  </body>
+</html>
